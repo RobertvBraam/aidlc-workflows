@@ -3,15 +3,17 @@ import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import {
-  DEFAULT_CLOUD_PROVIDER,
   errorMessage,
   harnessDir,
   isoTimestamp,
-  memoryPlatformChoice,
   parseArgs,
-  type PlatformChoice,
   resolveProjectDir,
 } from "./aidlc-lib.ts";
+import {
+  DEFAULT_CLOUD_PROVIDER,
+  memoryPlatformChoice,
+  type PlatformChoice,
+} from "./aidlc-platform-choice.ts";
 import {
   adaptLegacyResult,
   buildBundle,

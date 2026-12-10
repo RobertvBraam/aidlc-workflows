@@ -139,7 +139,7 @@ With a provider line and no infrastructure line, Infrastructure Design asks whic
         fix: change the Cloud provider or Infrastructure as code line under ## Deployment in that file
 ```
 
-With valid lines `aidlc doctor --verbose` lists `Cloud platform: azure, infrastructure as code terraform`; with no lines there is no row. Adding a provider or a tool is one entry in `CLOUD_PROVIDER_IAC` (`core/tools/aidlc-lib.ts`) plus a knowledge file named after the word in `knowledge/aidlc-aws-platform-agent/`.
+With valid lines `aidlc doctor --verbose` lists `Cloud platform: azure, infrastructure as code terraform`; with no lines there is no row. Adding a provider or a tool is one entry in `CLOUD_PROVIDER_IAC` (`core/tools/aidlc-platform-choice.ts`) plus a knowledge file named after the word in `knowledge/aidlc-aws-platform-agent/`.
 
 A project off AWS needs no AWS credentials and none of the optional AWS MCP servers: leave them out with `aidlc config project --mcp none` (Claude Code adds them only when you answer `defaults`; Kiro ships them switched off).
 

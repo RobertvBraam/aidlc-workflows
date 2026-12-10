@@ -10,7 +10,7 @@ import { afterEach, describe, expect, test } from "bun:test";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { CLOUD_PROVIDER_IAC, memoryPlatformChoice } from "../../core/tools/aidlc-lib.ts";
+import { CLOUD_PROVIDER_IAC, memoryPlatformChoice } from "../../core/tools/aidlc-platform-choice.ts";
 import { platformChoiceDoctorCheck } from "../../core/tools/aidlc-doctor.ts";
 
 const projects: string[] = [];
