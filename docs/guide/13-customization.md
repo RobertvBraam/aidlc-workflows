@@ -114,6 +114,37 @@ Why only scope and not depth or test-strategy? Each scope declares a depth, and 
 
 ---
 
+## Cloud Provider and Infrastructure as Code
+
+AI-DLC designs, writes and provisions infrastructure for AWS with CDK or CloudFormation unless your memory names something else. To run on another cloud, or write the infrastructure in another tool, add two lines under `## Deployment` in the space memory (`aidlc/spaces/<space>/memory/project.md` for one project, `team.md` for the whole team):
+
+```markdown
+## Deployment
+
+- **Cloud provider**: azure
+- **Infrastructure as code**: terraform
+```
+
+Each line is read on its own, and the narrowest file that has it wins (`project.md`, then `team.md`, then `org.md`). Every agent reads them through the memory it already gets at each stage: the platform agent selects that provider's services and works from its `azure.md` and `terraform.md` knowledge, the developer agent writes the infrastructure in that tool at Code Generation, and the other agents use the provider's equivalent wherever their persona, knowledge or a stage names an AWS service. Deployment Execution checks the Azure sign-in with `az account show` where it checks the AWS one otherwise.
+
+| Cloud provider | Infrastructure as code |
+|---|---|
+| `aws` (the default) | `cdk`, `cloudformation` (the default: either), `terraform` |
+| `azure` | `terraform` |
+
+With a provider line and no infrastructure line, Infrastructure Design asks which tool to use. A word that is not in the table, or a pair that is not in a row (`azure` with `cdk`), fails `aidlc doctor` with the file, the line and the accepted words:
+
+```text
+  fail  Cloud platform: Infrastructure as code "cdk" in <project>/aidlc/spaces/default/memory/project.md does not work with cloud provider azure. For azure use one of: terraform.
+        fix: change the Cloud provider or Infrastructure as code line under ## Deployment in that file
+```
+
+With valid lines `aidlc doctor --verbose` lists `Cloud platform: azure, infrastructure as code terraform`; with no lines there is no row. Adding a provider or a tool is one entry in `CLOUD_PROVIDER_IAC` (`core/tools/aidlc-platform-choice.ts`) plus a knowledge file named after the word in `knowledge/aidlc-aws-platform-agent/`.
+
+A project off AWS needs no AWS credentials and none of the optional AWS MCP servers: leave them out with `aidlc config project --mcp none` (Claude Code adds them only when you answer `defaults`; Kiro ships them switched off).
+
+---
+
 ## Scope Configuration
 
 Scopes control which stages execute and at what depth and test strategy. AI-DLC provides 11 named scopes; the full table (EXECUTE/total stage counts, default depth, test strategy, and use case for each) is the single source in [Scopes, Depth, and Test Strategy § The 11 Core Scopes](05-scopes-and-depth.md#the-11-core-scopes). This section covers *configuring* and overriding them.

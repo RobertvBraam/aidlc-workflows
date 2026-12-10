@@ -172,3 +172,39 @@ the agent would emit `PRACTICES_SECTION_EMPTY` and apply the hardcoded
 default — `{base: "main", strategy: "squash"}`. Doctor surfaces this so
 the team can run practices-discovery later if they want their own
 practices captured.
+
+---
+
+## 6. Cloud provider and infrastructure as code
+
+Two lines under `## Deployment` name the cloud the project runs on and the
+tool its infrastructure is written in:
+
+```
+## Deployment
+
+- **Cloud provider**: azure
+- **Infrastructure as code**: terraform
+```
+
+Read each line on its own: the narrowest layer (`project.md`, then `team.md`,
+then `org.md`) that has the line wins, even when a narrower layer's
+`## Deployment` section has other words and not this line. With no
+`Cloud provider` line the cloud is AWS, and with no `Infrastructure as code`
+line on AWS the tool is CDK or CloudFormation: the AWS services, CDK and
+CloudFormation that personas, knowledge and stage files name are that
+default.
+
+When the lines name another provider or tool, use it in place of the default
+wherever a persona, a knowledge file or a stage names an AWS service, the AWS
+CLI, CDK or CloudFormation: take that provider's equivalent service and that
+tool's own commands and checks, and never write an AWS resource, an AWS CLI
+command or CDK code for it. The platform agent's knowledge folder holds one
+file per provider and one per tool, named after the word on the line (for
+example `{{HARNESS_DIR}}/knowledge/aidlc-aws-platform-agent/azure.md` and
+`terraform.md`); read the two that apply before mapping a service.
+
+`aidlc doctor` checks both lines and names the accepted words. When they name
+a provider or tool it does not accept, or a pair that does not work together
+(Azure with CDK), stop before designing or writing infrastructure and tell the
+person which line in which file to change.

@@ -23,7 +23,7 @@ const KNOWLEDGE_DIR = join(AIDLC_SRC, "knowledge");
 const AGENT_COUNTS: ReadonlyArray<readonly [string, number]> = [
   ["aidlc-architect-agent", 6],
   ["aidlc-architecture-reviewer-agent", 1],
-  ["aidlc-aws-platform-agent", 4],
+  ["aidlc-aws-platform-agent", 6],
   ["aidlc-compliance-agent", 1],
   ["aidlc-composer-agent", 1],
   ["aidlc-delivery-agent", 3],
@@ -106,11 +106,11 @@ describe("t15 — knowledge-file inventory + non-emptiness (mechanism: none)", (
   });
 
   // Re-derive the arithmetic from the live tree so the suite cannot silently
-  // shrink the surface: pin the total .md count at 61 and the summed plan at 97.
-  test("TAP-plan parity: 14 + 14 + 8 + TOTAL == 97 with TOTAL == 61 [.sh L11-14]", () => {
+  // shrink the surface: pin the total .md count at 63 and the summed plan at 99.
+  test("TAP-plan parity: 14 + 14 + 8 + TOTAL == 99 with TOTAL == 63 [.sh L11-14]", () => {
     const total = findMd(KNOWLEDGE_DIR).length;
-    expect(total).toBe(61);
+    expect(total).toBe(63);
     const plan = 14 + 14 + 8 + total;
-    expect(plan).toBe(97);
+    expect(plan).toBe(99);
   });
 });

@@ -58,10 +58,14 @@ Path: `.claude/knowledge/aidlc-aws-platform-agent/`
 
 | File | Content |
 |------|---------|
+| azure.md | Azure equivalents of the AWS services AI-DLC names, Azure Well-Architected pillars, the `az account show` identity check, cost; applies when memory names `**Cloud provider**: azure` |
 | cdk-best-practices.md | AWS CDK construct patterns, stack organization, and testing |
 | cost-optimization-patterns.md | FinOps patterns, right-sizing, reserved instances, savings plans |
 | infrastructure-guide.md | Infrastructure design methodology and environment provisioning |
+| terraform.md | Terraform layout, state, providers, checks and safe changes; applies when memory names `**Infrastructure as code**: terraform` |
 | well-architected-framework.md | AWS Well-Architected Framework six pillars reference |
+
+AWS with CDK or CloudFormation is the default. The `**Cloud provider**:` and `**Infrastructure as code**:` lines under `## Deployment` in the space memory choose another provider and tool; the AWS-only files then do not apply. See [Customization: Cloud Provider and Infrastructure as Code](../../guide/13-customization.md#cloud-provider-and-infrastructure-as-code).
 
 ### Team (Tier 2)
 
