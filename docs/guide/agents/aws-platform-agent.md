@@ -27,6 +27,8 @@ The aidlc-aws-platform-agent leads two stages and supports five others. It is ex
 
 When the aidlc-aws-platform-agent is active, it asks about your AWS account structure, existing infrastructure, cost constraints, and compliance requirements. It produces infrastructure designs with CDK/CloudFormation specifications, VPC topology, IAM policies, and cost estimates per environment tier. It may run AWS CLI commands to validate service availability or existing configuration.
 
+AWS is the default. When your memory names another cloud provider and infrastructure tool under `## Deployment` (for example Azure with Terraform), it designs for that provider and tool instead, and uses that provider's CLI. See [Customization: Cloud Provider and Infrastructure as Code](../13-customization.md#cloud-provider-and-infrastructure-as-code).
+
 ## How It Collaborates
 
 The aidlc-aws-platform-agent receives application topology from the aidlc-architect-agent and security requirements from the aidlc-devsecops-agent. It works with the aidlc-operations-agent on monitoring infrastructure and runbook integration. Its provisioned environments are handed off to the aidlc-pipeline-deploy-agent for deployment targets.
