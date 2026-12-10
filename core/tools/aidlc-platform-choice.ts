@@ -71,10 +71,11 @@ export function memoryPlatformChoice(projectDir: string): PlatformChoice {
   }
   if (choice.iac !== null && !accepted.includes(choice.iac.value)) {
     const known = [...new Set(Object.values(CLOUD_PROVIDER_IAC).flat())];
+    const providerPath = choice.cloudProvider?.path ?? "the default";
     throw new Error(
       known.includes(choice.iac.value)
         ? `${INFRASTRUCTURE_AS_CODE_FIELD} "${choice.iac.value}" in ${choice.iac.path} does not work with ` +
-          `cloud provider ${provider} (${choice.cloudProvider?.path ?? "the default"}). ` +
+          `cloud provider ${provider}${providerPath === choice.iac.path ? "" : ` (${providerPath})`}. ` +
           `For ${provider} use one of: ${accepted.join(", ")}.`
         : `${INFRASTRUCTURE_AS_CODE_FIELD} "${choice.iac.value}" in ${choice.iac.path} (section: Deployment) ` +
           `is not one AI-DLC knows. Expected one of: ${known.join(", ")}.`,

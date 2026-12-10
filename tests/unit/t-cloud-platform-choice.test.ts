@@ -89,7 +89,7 @@ describe("memoryPlatformChoice", () => {
       project: "- **Cloud provider**: azure\n- **Infrastructure as code**: cdk",
     });
     expect(() => memoryPlatformChoice(dir)).toThrow(
-      /Infrastructure as code "cdk" in .*project\.md does not work with cloud provider azure \(.*project\.md\)\. For azure use one of: terraform\./,
+      /Infrastructure as code "cdk" in .*project\.md does not work with cloud provider azure\. For azure use one of: terraform\./,
     );
     const check = platformChoiceDoctorCheck(dir);
     expect(check?.pass).toBe(false);

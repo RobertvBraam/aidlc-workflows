@@ -135,7 +135,7 @@ Each line is read on its own, and the narrowest file that has it wins (`project.
 With a provider line and no infrastructure line, Infrastructure Design asks which tool to use. A word that is not in the table, or a pair that is not in a row (`azure` with `cdk`), fails `aidlc doctor` with the file, the line and the accepted words:
 
 ```text
-  fail  Cloud platform: Infrastructure as code "cdk" in <project>/aidlc/spaces/default/memory/project.md does not work with cloud provider azure (<project>/aidlc/spaces/default/memory/project.md). For azure use one of: terraform.
+  fail  Cloud platform: Infrastructure as code "cdk" in <project>/aidlc/spaces/default/memory/project.md does not work with cloud provider azure. For azure use one of: terraform.
         fix: change the Cloud provider or Infrastructure as code line under ## Deployment in that file
 ```
 
