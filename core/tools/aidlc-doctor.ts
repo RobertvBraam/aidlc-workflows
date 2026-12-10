@@ -3,10 +3,13 @@ import { DEFAULT_SUBPROCESS_TIMEOUT_MS } from "./aidlc-runtime-budget.ts";
 import { existsSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import {
+  DEFAULT_CLOUD_PROVIDER,
   errorMessage,
   harnessDir,
   isoTimestamp,
+  memoryPlatformChoice,
   parseArgs,
+  type PlatformChoice,
   resolveProjectDir,
 } from "./aidlc-lib.ts";
 import {
@@ -187,6 +190,26 @@ function projectFolderDepthCheck(projectDir: string): DoctorCheck | null {
     harnesses: discoverProjectHarnesses(projectDir).map((harness) => harness.distribution),
   });
   return deep && { pass: false, severity: "warn", label: `Project folder: ${deep.facts}`, fix: deep.fix };
+}
+
+// The cloud provider and infrastructure-as-code tool the space's memory names
+// under `## Deployment`. No row when neither line is set, so a project on the
+// AWS default sees the same report as before the lines existed.
+export function platformChoiceDoctorCheck(projectDir: string): DoctorCheck | null {
+  let choice: PlatformChoice;
+  try {
+    choice = memoryPlatformChoice(projectDir);
+  } catch (error) {
+    return {
+      pass: false,
+      label: `Cloud platform: ${errorMessage(error)}`,
+      fix: "change the Cloud provider or Infrastructure as code line under ## Deployment in that file",
+    };
+  }
+  if (choice.cloudProvider === null && choice.iac === null) return null;
+  const provider = choice.cloudProvider?.value ?? DEFAULT_CLOUD_PROVIDER;
+  const iac = choice.iac?.value ?? "not named, chosen in Infrastructure Design";
+  return { pass: true, label: `Cloud platform: ${provider}, infrastructure as code ${iac}` };
 }
 
 export async function doctorUpdateState(
@@ -689,6 +712,8 @@ export async function main(argv: string[]): Promise<void> {
   checks.push(workspaceSiblingDoctorCheck(projectDir, harnessDir()));
   const folderDepth = projectFolderDepthCheck(projectDir);
   if (folderDepth) checks.push(folderDepth);
+  const platform = platformChoiceDoctorCheck(projectDir);
+  if (platform) checks.push(platform);
   checks.push(frameworkFilesDoctorCheck(projectDir, harnessDir()));
   const requestCap = vscodeRequestCapDoctorCheck(projectDir, harnessDir());
   if (requestCap) checks.push(requestCap);
