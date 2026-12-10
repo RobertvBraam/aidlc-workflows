@@ -2,7 +2,7 @@
 slug: environment-provisioning
 phase: operation
 execution: CONDITIONAL
-condition: Execute when AWS environments need provisioning or validation
+condition: Execute when cloud environments need provisioning or validation
 lead_agent: aidlc-aws-platform-agent
 support_agents:
   - aidlc-devsecops-agent
@@ -54,7 +54,7 @@ Follow stage-protocol.md question flow.
 
 ### Step 3: Provision and Validate
 
-Provision target AWS environments using the IaC that Code Generation wrote under Plan Approval and Build and Test checked. This stage applies that IaC; it does not author it. When a change the provisioning needs is missing from that IaC, stop and name the gap rather than writing it here. Validate infrastructure configuration.
+Provision the target environments on the project's cloud provider (AWS unless the space memory names another, as `{{HARNESS_DIR}}/knowledge/aidlc-shared/rules-reading.md` § 6 says) using the IaC that Code Generation wrote under Plan Approval and Build and Test checked. This stage applies that IaC; it does not author it. When a change the provisioning needs is missing from that IaC, stop and name the gap rather than writing it here. Validate infrastructure configuration.
 
 ### Step 4: Generate Artifacts
 

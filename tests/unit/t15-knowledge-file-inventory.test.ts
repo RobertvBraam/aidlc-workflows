@@ -23,7 +23,7 @@ const KNOWLEDGE_DIR = join(AIDLC_SRC, "knowledge");
 const AGENT_COUNTS: ReadonlyArray<readonly [string, number]> = [
   ["aidlc-architect-agent", 6],
   ["aidlc-architecture-reviewer-agent", 1],
-  ["aidlc-aws-platform-agent", 4],
+  ["aidlc-aws-platform-agent", 6],
   ["aidlc-compliance-agent", 1],
   ["aidlc-composer-agent", 1],
   ["aidlc-delivery-agent", 3],

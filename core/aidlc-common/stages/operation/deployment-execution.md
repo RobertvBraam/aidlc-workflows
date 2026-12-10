@@ -91,6 +91,13 @@ starts costs the time of every answer before it.
   terminal where they are set), and replies when it is done. Then run the
   check again; deploy only after it succeeds.
 
+When the deployment targets Azure (the space memory names
+`**Cloud provider**: azure`, or the pipeline or the deploy commands use the
+Azure CLI or Terraform's `azurerm` provider), run the same check with
+`az account show` instead, as
+`{{HARNESS_DIR}}/knowledge/aidlc-aws-platform-agent/azure.md` describes under
+Identity Before Provisioning or Deploying, before writing any question.
+
 The same failure later in this stage (a token that expires mid-deploy) is
 handled the same way: stop, ask with the fix, check again, then carry on.
 
